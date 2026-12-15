@@ -16,11 +16,6 @@ function excerpt(text?: string | null, max = 160) {
   return v.length > max ? v.slice(0, max - 3).trimEnd() + '...' : v
 }
 
-function formatDate(d?: string | null) {
-  if (!d) return ''
-  return new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-}
-
 function getCategory(post: any): string {
   const c = post?.content?.category
   if (typeof c === 'string' && c.trim()) return c.trim()
@@ -116,7 +111,6 @@ function HeroSection({ featuredPost }: { featuredPost: any }) {
                   </div>
                 </div>
                 <div className="p-5">
-                  <p className="text-xs text-white/50">{formatDate(featuredPost.publishedAt)}</p>
                   <h3 className="mt-2 text-lg font-bold leading-snug text-white line-clamp-2">
                     {featuredPost.title}
                   </h3>
@@ -487,7 +481,6 @@ function RecentPressWireSection({ posts }: { posts: any[] }) {
               </div>
 
               <div className="flex flex-1 flex-col p-5">
-                <p className="text-xs text-slate-400">{formatDate(post.publishedAt)}</p>
                 <h3 className="mt-2 font-bold leading-snug text-slate-900 group-hover:text-[#640D5F] transition-colors line-clamp-2">
                   {post.title}
                 </h3>
